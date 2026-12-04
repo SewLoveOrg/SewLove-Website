@@ -554,10 +554,18 @@ const volunteerGrid = document.getElementById("volunteer-photo-grid");
 const volunteerViewer = document.getElementById("volunteer-viewer");
 const largeVolunteer = document.getElementById("large-volunteer");
 
+
+const volunteerOrder = [
+  17, 18, 19, 20, 21, 22,
+  1, 2, 3, 4, 5, 6,
+  7, 8, 9, 10, 11, 12,
+  13, 14, 15
+];
+
 function displayVolunteers() {
   volunteerGrid.innerHTML = "";
 
-  for (let i = 1; i <= 15; i++) {
+  volunteerOrder.forEach(function(i) {
     const photo = document.createElement("img");
     photo.src = "V" + i + ".jpg";
     photo.alt = "Sew Love volunteers at work - photo " + i;
@@ -567,7 +575,7 @@ function displayVolunteers() {
       openVolunteerViewer(i);
     };
     volunteerGrid.appendChild(photo);
-  }
+  });
 }
 
 function openVolunteerViewer(number) {
@@ -577,11 +585,12 @@ function openVolunteerViewer(number) {
 }
 
 function changeVolunteer(direction) {
-  currentVolunteer += direction;
-  if (currentVolunteer < 1) currentVolunteer = 15;
-  if (currentVolunteer > 15) currentVolunteer = 1;
+  let index = volunteerOrder.indexOf(currentVolunteer);
+  index = (index + direction + volunteerOrder.length) % volunteerOrder.length;
+  currentVolunteer = volunteerOrder[index];
   largeVolunteer.src = "V" + currentVolunteer + ".jpg";
 }
+
 
 function closeVolunteerViewer() {
   volunteerViewer.style.display = "none";
