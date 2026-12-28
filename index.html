@@ -607,6 +607,7 @@ function displayVolunteers() {
 
   volunteerOrder.forEach(function(i) {
     const photo = document.createElement("img");
+    photo.loading = "lazy";
     photo.src = "V" + i + ".jpg";
     photo.alt = "Sew Love volunteers at work - photo " + i;
     photo.style.cssText =
