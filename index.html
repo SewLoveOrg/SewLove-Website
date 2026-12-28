@@ -545,6 +545,7 @@ Some other images are AI-generated illustrations showing actual Sew Love dress d
 
     for (let i = 1; i <= visibleDresses; i++) {
       const photo = document.createElement("img");
+      photo.loading = "lazy";
       photo.src = "D" + i + ".jpg";
       photo.alt = "Sew Love dress D" + i;
       photo.style.cssText =
